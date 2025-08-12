@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ucapan Ulang Tahun — Melina (50 Halaman)</title>
+  <style>
+    :root{--bg1:#fff0f6;--card:#ffffff;--pink1:#ff6fa3;--pink2:#ffbfd3;--accent:#ff4b87;--muted:#6b5876}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background:linear-gradient(180deg,var(--bg1),#ffe6ef 70%);color:#2b0b1a;display:flex;align-items:center;justify-content:center}
+
+    .wrap{width:100%;max-width:820px;padding:28px}
+    .card{background:var(--card);border-radius:16px;padding:34px 28px;box-shadow:0 18px 60px rgba(203,76,122,0.12);border:3px solid rgba(255,255,255,1);position:relative;overflow:hidden}
+
+    .pager{position:absolute;right:18px;top:18px;background:rgba(255,255,255,0.9);padding:6px 10px;border-radius:10px;font-weight:700;color:#6b2340}
+    h1{margin:0;font-size:22px;color:#3b0020}
+    p.desc{color:var(--muted);margin-top:10px;margin-bottom:22px}
+
+    .content{min-height:220px;display:flex;align-items:center;justify-content:center}
+    .box{width:100%;max-width:640px;padding:26px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,250,252,0.98));border:2px solid #ffffff;text-align:center}
+
+    .question{font-size:18px;margin:6px 0 18px}
+    .controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+    button.btn{background:linear-gradient(180deg,var(--pink1),var(--accent));color:white;border:0;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(255,107,147,0.12);transition:transform .12s ease}
+    button.btn.secondary{background:linear-gradient(180deg,#fff,#ffe6f0);color:#7a0033;border:0}
+    button.btn:active{transform:translateY(2px)}
+    input[type=text]{padding:10px;border-radius:10px;border:1px solid #ffd7e6;width:70%;max-width:320px}
+
+    .small{font-size:13px;color:var(--muted);margin-top:12px}
+
+    /* animations */
+    .fade{animation:fadeIn .36s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .shake{animation:shake .36s}
+    @keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-6px)}100%{transform:translateX(0)}}
+
+    canvas.confetti{position:fixed;left:0;top:0;pointer-events:none;width:100%;height:100vh}
+
+    @media (max-width:520px){.card{padding:20px}.content{min-height:180px}}
+  </style>
+</head>
+<body>
+    <!-- Pemutar musik YouTube -->
+  <div style="position: fixed; top: 10px; right: 10px; z-index: 1000;">
+    <iframe width="200" height="113"
+      src="https://www.youtube.com/embed/i_lCxyFIdfo?autoplay=1&loop=1&playlist=i_lCxyFIdfo"
+      frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+    </iframe>
+  </div>
+
+  <canvas id="confetti" class="confetti"></canvas>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="pager" id="pager">Halaman 1 / 50</div>
+      <h1 id="title">Selamat Ulang Tahun, Melina 🎉</h1>
+      <p class="desc" id="desc">Sebelum hadiah diberikan, lakukan verifikasi singkat — jawab dengan jujur. Jika salah, kamu akan kembali ke awal.</p>
+
+      <div class="content">
+        <div class="box fade" id="box">
+          <div class="question" id="question">Memuat...</div>
+          <div class="controls" id="controls"></div>
+          <div class="small" id="hint"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // data dari user
+    const data = {
+      iqbal: {lahir:'15 Agustus 2002', hobi:'Memancing', tempat:'Sumedang', sukaVape:true, makanan:'Richeese', sukaBersih:false},
+      ais: {lahir:'16 Mei 2001', hobi:'Balet', tempat:'Bondowoso', sukaIqbal:true, makanan:'Coklat', sukaAmbilMakan:false},
+      mao: {lahir:'Sidoarjo', umur:'1'}
+    };
+
+    // pages array (50 pages total)
+    const pages = [
+      {type:'info', text:'Selamat Ulang Tahun, Melina! 🎉<br><small>Sebelum hadiah diberikan, lakukan verifikasi terlebih dahulu.</small>'},
+      {type:'choice', text:'Apakah benar kamu Melina?', a:'Ya, benar', b:'Tidak', correct:'a'},
+      {type:'choice', text:'Apakah kamu sedang berulang tahun sekarang?', a:'Ya, benar', b:'Tidak', correct:'a'},
+      {type:'choice', text:'Jika benar Melina, siapa lelaki yang paling kamu cintai?', a:'Gayo', b:'Padil', correct:'both'},
+      {type:'choice', text:'Cieeee semoga jodoh ya 😏 — reaksi?', a:'Najis', b:'Haha', correct:'a'},
+      {type:'choice', text:'Kapan Iqbal lahir?', a:'15 Agustus 2002', b:'17 Agustus 1945', correct:'a'},
+      {type:'choice', text:'Kapan Ais lahir?', a:'16 Mei 2001', b:'1 Januari 2000', correct:'a'},
+      {type:'choice', text:'Hobi Iqbal?', a:'Memancing', b:'Fotografi', correct:'a'},
+      {type:'choice', text:'Hobi Ais?', a:'Balet', b:'Melukis', correct:'a'},
+      {type:'choice', text:'Di mana Iqbal lahir?', a:'Sumedang', b:'Jakarta', correct:'a'},
+      {type:'choice', text:'Di mana Ais lahir?', a:'Bondowoso', b:'Bali', correct:'a'},
+      {type:'choice', text:'Di mana Mao lahir?', a:'Sidoarjo', b:'Sumedang', correct:'a'},
+      {type:'choice', text:'Berapa umur Mao sekarang?', a:'1 tahun', b:'10 tahun', correct:'a'},
+      {type:'choice', text:'Apakah Iqbal suka vape?', a:'Ya', b:'Tidak', correct:'a'},
+      {type:'choice', text:'Apakah Ais suka Iqbal?', a:'Ya', b:'Tidak', correct:'a'},
+      {type:'choice', text:'Makanan favorit Iqbal?', a:'Richeese', b:'Burger', correct:'a'},
+      {type:'choice', text:'Makanan favorit Ais?', a:'Coklat', b:'Rujak', correct:'a'},
+      {type:'choice', text:'Iqbal tidak suka?', a:'Bersih-bersih', b:'Mancing', correct:'a'},
+      {type:'choice', text:'Ais tidak suka?', a:'Ambil makan', b:'Tidur', correct:'a'},
+      {type:'choice', text:'Apakah bumi itu bulat?', a:'Benar', b:'Salah', correct:'a'},
+      {type:'choice', text:'Mana yang lebih enak?', a:'Nasi', b:'Batu', correct:'a'},
+      {type:'choice', text:'Siapa nama lengkap iqbal', a:'Muhamad Iqbal Luthfiansa', b:'Iqbal Ganteng', correct:'b'},
+      {type:'choice', text:'Pilih: Kopi atau Teh?', a:'Kopi', b:'Teh', correct:'a'},
+      {type:'choice', text:'Siapa yang lahir lebih dulu?', a:'Ais', b:'Iqbal', correct:'a'},
+      {type:'choice', text:'Siapa yang hobi memancing?', a:'Iqbal', b:'Ais', correct:'a'},
+      {type:'choice', text:'Apakah Mao masih bayi?', a:'Ya', b:'Tidak', correct:'a'},
+      {type:'choice', text:'Warna favorit Melina (tebakan):', a:'Pink', b:'Hijau', correct:'a'},
+      {type:'choice', text:'Siapa nama lengkap ais?', a:'Aisyah Damayanti', b:'Ais C', correct:'a'},
+      {type:'choice', text:'Siapa yang cocok jadi partner prank?', a:'Iqbal', b:'Ais', correct:'a'},
+      {type:'choice', text:'Mana yang lebih mungkin: naga atau unicorn?', a:'Naga', b:'Unicorn', correct:'a'},
+      {type:'choice', text:'Isi cepat: Iqbal suka ____', a:'Memancing', b:'Menari', correct:'a'},
+      {type:'choice', text:'Isi cepat: Ais suka ____', a:'Balet', b:'Skate', correct:'a'},
+      {type:'choice', text:'Mau hadiah sekarang atau nanti?', a:'Sekarang', b:'Nanti', correct:'a'},
+      {type:'choice', text:'Benar atau Salah: 2 + 2 = 4', a:'Benar', b:'Salah', correct:'a'},
+      {type:'choice', text:'Pilih angka kunci (tebakan):', a:'21', b:'12', correct:'a'},
+      {type:'input', text:'Ketik kata "NAJIS" (tanpa tanda kutip) untuk lanjut'},
+      {type:'choice', text:'Apakah semua jawabanmu jujur?', a:'Iya', b:'Tidak', correct:'a'},
+      {type:'choice', text:'Siap lihat hadiah?', a:'Ya Mau', b:'Tidak Mau', correct:'a'},
+      {type:'choice', text:'Final: tekan Next untuk hadiah', a:'Next', b:'Nanti', correct:'a'},
+      {type:'choice', text:'Benar atau Salah: 5 x 5 = 25', a:'Benar', b:'Salah', correct:'a'},
+      {type:'choice', text:'Benar atau Salah: Matahari terbit dari timur', a:'Benar', b:'Salah', correct:'a'},
+      {type:'choice', text:'Pilihan snack: Keripik atau Pisang?', a:'Keripik', b:'Pisang', correct:'a'},
+      {type:'choice', text:'Pilihan santai: Nonton atau Tidur?', a:'Nonton', b:'Tidur', correct:'a'},
+      {type:'choice', text:'Senyum atau Teriak saat dapat hadiah?', a:'Senyum', b:'Teriak', correct:'a'},
+      {type:'info', text:'🎉 Kamu berhasil sampai hampir akhir — tekan Next untuk hadiah!'},
+      {type:'gift', text:'🎁 HADIAH — Klik link di bawah untuk membuka hadiah', link:'https://drive.google.com/drive/folders/1pC4VZrRsdkUfXhaWUM1pfdw580Avk6AZ?usp=share_link'}
+    ];
+
+    // Fungsi untuk acak jawaban benar (kecuali 'both')
+    function shuffleCorrectOption(page) {
+      if (page.type === 'choice' && page.correct !== 'both') {
+        if (Math.random() > 0.5) {
+          let temp = page.a;
+          page.a = page.b;
+          page.b = temp;
+          page.correct = page.correct === 'a' ? 'b' : 'a';
+        }
+      }
+    }
+    pages.forEach(shuffleCorrectOption);
+
+    // DOM refs
+    const pagerEl = document.getElementById('pager');
+    const questionEl = document.getElementById('question');
+    const controlsEl = document.getElementById('controls');
+    const hintEl = document.getElementById('hint');
+    const cardEl = document.getElementById('card');
+
+    let idx = 0;
+
+    function render(i){
+      idx = i;
+      const p = pages[i];
+      pagerEl.textContent = `Halaman ${i+1} / ${pages.length}`;
+      questionEl.innerHTML = p.text || '';
+      controlsEl.innerHTML = '';
+      hintEl.textContent = '';
+
+      if(p.type === 'info'){
+        const btn = document.createElement('button'); btn.className='btn'; btn.textContent='Next'; btn.onclick = () => nextPage(i+1);
+        controlsEl.appendChild(btn);
+      }
+      else if(p.type === 'choice'){
+        const a = document.createElement('button'); a.className='btn'; a.textContent = p.a;
+        const b = document.createElement('button'); b.className='btn secondary'; b.textContent = p.b;
+
+        a.onclick = () => { if(p.correct === 'a' || p.correct === 'both') correct(); else wrong(); };
+        b.onclick = () => { if(p.correct === 'b' || p.correct === 'both') correct(); else wrong(); };
+
+        controlsEl.appendChild(a); controlsEl.appendChild(b);
+      }
+      else if(p.type === 'input'){
+        const input = document.createElement('input'); input.type='text'; input.placeholder='Ketik jawaban di sini';
+        const btn = document.createElement('button'); btn.className='btn'; btn.textContent='Kirim';
+        btn.onclick = () => { const v = input.value.trim(); if(/^najis$/i.test(v)) correct(); else wrong(); };
+        controlsEl.appendChild(input); controlsEl.appendChild(btn);
+        hintEl.textContent = '(Ketik NAJIS untuk lanjut)';
+      }
+      else if(p.type === 'gift'){
+        const a = document.createElement('a'); a.href = p.link; a.target = '_blank'; a.textContent = 'Buka Hadiah (Google Drive)'; a.className='btn';
+        const again = document.createElement('button'); again.className='btn secondary'; again.textContent='Ulang dari awal'; again.onclick = restart;
+        controlsEl.appendChild(a); controlsEl.appendChild(again);
+        launchConfetti();
+      }
+    }
+
+    function nextPage(i){ render(i >= pages.length ? pages.length - 1 : i); }
+    function correct(){ idx++; render(idx >= pages.length ? pages.length - 1 : idx); }
+    function wrong(){ cardEl.classList.add('shake'); setTimeout(()=> cardEl.classList.remove('shake'), 360); setTimeout(()=> render(0), 700); }
+    function restart(){ render(0); }
+
+    // confetti
+    const cvs = document.getElementById('confetti'); const ctx = cvs.getContext('2d');
+    function resize(){ cvs.width = innerWidth; cvs.height = innerHeight }
+    window.addEventListener('resize', resize); resize();
+    function launchConfetti(){
+      const pieces = [];
+      for(let i=0;i<160;i++) pieces.push({x:Math.random()*cvs.width, y:Math.random()*-cvs.height, r:Math.random()*6+3, s:Math.random()*2+1.5, c:['#ff6fa3','#ffc0d9','#ffd6e8','#ff87b2'][Math.floor(Math.random()*4)], d:Math.random()*Math.PI*2});
+      let raf;
+      function frame(){ ctx.clearRect(0,0,cvs.width,cvs.height); pieces.forEach(p=>{ p.y += p.s; p.x += Math.sin(p.d + (p.y/80))*2; p.d += 0.02; ctx.fillStyle = p.c; ctx.beginPath(); ctx.ellipse(p.x,p.y,p.r,p.r*0.6,0,0,Math.PI*2); ctx.fill(); }); raf = requestAnimationFrame(frame); }
+      frame(); setTimeout(()=>{ cancelAnimationFrame(raf); ctx.clearRect(0,0,cvs.width,cvs.height); }, 7000);
+    }
+
+    // start
+    render(0);
+  </script>
+</body>
+</html>
